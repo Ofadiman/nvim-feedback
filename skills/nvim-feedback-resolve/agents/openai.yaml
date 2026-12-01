@@ -1,6 +1,4 @@
 interface:
-  display_name: "Resolve Feedback"
   short_description: "Apply or answer Neovim feedback comments"
-  default_prompt: "Use $nvim-feedback-resolve to resolve open editor feedback in this repository."
 policy:
   allow_implicit_invocation: false
