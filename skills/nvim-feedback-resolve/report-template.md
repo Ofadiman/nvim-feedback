@@ -1,24 +1,14 @@
 # Report template
 
-## Change entry
+## Changes
 
-````markdown
-### `src/report/parse.py:52-56`
-
-```python
-def parse_rows(rows):
-    parsed = []
-    for row in rows:
-        parsed.append([float(cell) for cell in row])
-    return parsed
+```markdown
+- Applied and verified the change to skip blank rows in `parse_rows` (`src/report/parse.py:55`). `pytest tests/test_parse.py` passed.
 ```
 
-> Skip blank rows instead of raising on them.
+- Use one bullet per resolved change request. Confirm that the change was applied, cite where it was made, and name the check that verified it. When the code already satisfied the request, say so and give the evidence.
 
-`parse_rows` now skips a row whose cells are all empty before the numeric check (`src/report/parse.py:55`), and `test_parse_rows_skips_blank_rows` covers it (`tests/test_parse.py:88`). `pytest tests/test_parse.py` passes.
-````
-
-## Answer
+## Answers
 
 ````markdown
 ### `src/report/parse.py:42-47`
@@ -32,15 +22,22 @@ for index in range(1, len(rows)):
     records.append(dict(zip(names, values)))
 ```
 
+**Question**
+
 > Why does this loop start at index 1?
 
-Row 0 is the header. `read_header` consumes it at `src/report/parse.py:31` and stores the column names, so the loop starts at the first data row. Starting at 0 would pass the header to the numeric check at `src/report/parse.py:46`, which rejects it.
+**Answer**
+
+The highlighted loop starts at index 1 because row 0 is the header. `read_header` reads that row to get the column names (`src/report/parse.py:31`). Starting at index 0 would send those names through the loop’s numeric conversion (`src/report/parse.py:46`).
 ````
 
-## Rules
+- Use the located selection’s `<file>:<start_line>-<end_line>` as the heading. Use `<file>:<line>` for a single line.
+- Show the exact highlighted text in a fenced block tagged with the file’s language when known. Use `anchor.selected_lines` for linewise selections, `anchor.selected_text` for characterwise selections, and one line per `anchor.selected_block` entry for blockwise selections. Make the fence longer than any run of backticks in the selection.
+- Quote the question verbatim, with every line prefixed by `> `.
+- Give the direct answer in the context of the highlighted excerpt. Cite `file:line` for supporting claims about the code.
 
-- The heading is the location where you found the item: `<file>:<start_line>-<end_line>`, or `<file>:<line>` for a single line.
-- Below the heading, a fenced code block tagged with the file's language shows the code the comment targets: `anchor.selected_lines` for a linewise item, `anchor.selected_text` for a characterwise item, and the `anchor.selected_block` entries, one per line, for a blockwise item. The fence is longer than any run of backticks in the code.
-- The quote is the comment verbatim, with every line prefixed by `> `.
-- A change entry says what you changed, citing `file:line` for each change, and names the check that verified it. When the code already satisfied the comment, the entry says so and gives the evidence.
-- An answer opens with the direct answer, then gives the evidence, citing `file:line` for each claim about the code.
+## Unresolved
+
+```markdown
+- Feedback item `2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824` remains open because the highlighted code matches two locations in `src/report/parse.py` and the surrounding lines do not identify which one the comment refers to.
+```

@@ -53,7 +53,7 @@ lualine_x = {
 
 ### Resolving feedback with an agent
 
-Once comments exist, invoke the skill yourself: `/nvim-feedback-resolve` in Claude Code, `$nvim-feedback-resolve` in Codex. The skill is explicit-invocation only in both, so an agent never starts resolving feedback on its own. It works through the comments on the current branch. A comment that asks for a change gets the smallest change that satisfies it, checked to work, and a comment that asks a question gets an answer. The agent's reply shows the code each resolved comment targets and quotes the comment, followed by what it changed or its answer. The skill deletes only the comments it resolved. Comments on other branches are never touched, and a comment is never deleted merely because the code around it changed.
+Once comments exist, invoke the skill yourself: `/nvim-feedback-resolve` in Claude Code, `$nvim-feedback-resolve` in Codex. The skill is explicit-invocation only in both, so an agent never starts resolving feedback on its own. It works through the comments on the current branch. A comment that asks for a change gets the smallest change that satisfies it, checked to work, and a comment that asks a question gets an answer. The agent's reply briefly confirms each applied and verified change. Each answer includes the original question and the exact text or code highlighted in the editor. The skill deletes only the comments it resolved. Comments on other branches are never touched, and a comment is never deleted merely because the code around it changed.
 
 ## Requirements
 
